@@ -1,0 +1,584 @@
+{
+  "agents": [],
+  "forms": [],
+  "home": {
+    "access_control": {
+      "is_public": false,
+      "required_roles": []
+    }
+  },
+  "hooks": [],
+  "jobs": [
+    {
+      "file": "esperar_nota_no_netsuite_para_envio_de_boleto.py",
+      "id": "db715332-2c9b-4fab-a6b1-7246406e33cb",
+      "input": false,
+      "output": false,
+      "schedule": "0 * * * *",
+      "title": "Esperar nota no netsuite para envio de boleto",
+      "transitions": [
+        {
+          "id": "a0r91sl",
+          "target_id": "21915993-6b64-4aa7-8606-940b9f18bef3",
+          "target_type": "scripts",
+          "task_type": "alerta",
+          "type": "task"
+        },
+        {
+          "id": "bdau5mo",
+          "target_id": "721f57ef-17cc-422d-8fa8-d46b5f415296",
+          "target_type": "scripts",
+          "task_type": "po_encontrada",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -1275,
+        1455
+      ]
+    },
+    {
+      "file": "job_esperar_nota_no_netsuite_para_envio_de_invoice.py",
+      "id": "1b59ccdc-d2aa-41ff-87dc-81a9306aac66",
+      "input": false,
+      "output": false,
+      "schedule": "0 * * * *",
+      "title": "Esperar Nota no Netsuite para envio de invoice",
+      "transitions": [
+        {
+          "id": "pq5o0rx",
+          "target_id": "1176e74d-7d94-4458-8792-b79a90c0b484",
+          "target_type": "scripts",
+          "task_type": "nota_no_netsuite",
+          "type": "task"
+        },
+        {
+          "id": "brl06dz",
+          "target_id": "1affac78-0532-4c45-8b84-9581d34a4058",
+          "target_type": "scripts",
+          "task_type": "nota_nao_encontrada",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -210,
+        1200
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "file": "tasklet_leitura_de_nfse.py",
+      "id": "ae3918de-6d0d-4bf1-a570-4f2593504f64",
+      "input": false,
+      "is_initial": false,
+      "output": true,
+      "title": "Leitura de NFSe",
+      "transitions": [],
+      "workflow_position": [
+        315,
+        1125
+      ]
+    },
+    {
+      "file": "tasklet_classificar_tipo_de_link.py",
+      "id": "308e3cac-0ef2-4970-8bc2-5cdf918ba1ca",
+      "input": true,
+      "is_initial": false,
+      "output": false,
+      "title": "Classificar tipo de link",
+      "transitions": [
+        {
+          "id": "m0jwx1d",
+          "target_id": "e4e7048d-2a52-4e43-94ad-e071ee9b1445",
+          "target_type": "scripts",
+          "task_type": "arquivo",
+          "type": "task"
+        },
+        {
+          "id": "er0684n",
+          "target_id": "8ee7a4a9-27f5-458a-8ac6-65b10e4e9251",
+          "target_type": "scripts",
+          "task_type": "conta_azul",
+          "type": "task"
+        },
+        {
+          "id": "ceo2s4c",
+          "target_id": "54c83117-bd94-47d4-9502-6339d0a75148",
+          "target_type": "scripts",
+          "task_type": "omie",
+          "type": "task"
+        },
+        {
+          "id": "dne7zq3",
+          "target_id": "81b59cfe-5635-4b44-9de4-0d2c82048fbf",
+          "target_type": "scripts",
+          "task_type": "brudam",
+          "type": "task"
+        },
+        {
+          "id": "7mfdlye",
+          "target_id": "013cc5de-06f5-4590-94fb-3d055206b157",
+          "target_type": "scripts",
+          "task_type": "jira",
+          "type": "task"
+        },
+        {
+          "id": "1tbr49x",
+          "target_id": "b86ae57b-4516-4f65-9ba6-c741856d6afc",
+          "target_type": "scripts",
+          "task_type": "outro_link",
+          "type": "task"
+        },
+        {
+          "id": "iyglwvn",
+          "target_id": "28cbde3b-6db3-44d8-bb09-827fc887936b",
+          "target_type": "scripts",
+          "task_type": "xml",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -150,
+        15
+      ]
+    },
+    {
+      "file": "tasklet_baixar_via_link_direto.py",
+      "id": "e4e7048d-2a52-4e43-94ad-e071ee9b1445",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Baixar via link direto",
+      "transitions": [
+        {
+          "id": "obiyod2",
+          "target_id": "13e61fd5-7b6e-4c72-b5c2-916e053b5674",
+          "target_type": "scripts",
+          "task_type": "arquivo_pdf",
+          "type": "task"
+        },
+        {
+          "id": "wsk3yvt",
+          "target_id": "28cbde3b-6db3-44d8-bb09-827fc887936b",
+          "target_type": "scripts",
+          "task_type": "xml",
+          "type": "task"
+        },
+        {
+          "id": "5pdtoyo",
+          "target_id": "5030b015-cc1c-46fd-ab74-8781b78cb670",
+          "target_type": "scripts",
+          "task_type": "erro",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -90,
+        330
+      ]
+    },
+    {
+      "file": "tasklet_baixar_conta_azul.py",
+      "id": "8ee7a4a9-27f5-458a-8ac6-65b10e4e9251",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Baixar Conta Azul",
+      "transitions": [
+        {
+          "id": "llsv8zt",
+          "target_id": "13e61fd5-7b6e-4c72-b5c2-916e053b5674",
+          "target_type": "scripts",
+          "task_type": "arquivo_pdf",
+          "type": "task"
+        },
+        {
+          "id": "2965cmb",
+          "target_id": "5030b015-cc1c-46fd-ab74-8781b78cb670",
+          "target_type": "scripts",
+          "task_type": "erro",
+          "type": "task"
+        },
+        {
+          "id": "fhg5g54",
+          "target_id": "28cbde3b-6db3-44d8-bb09-827fc887936b",
+          "target_type": "scripts",
+          "task_type": "xml",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -885,
+        315
+      ]
+    },
+    {
+      "file": "tasklet_baixar_via_omie.py",
+      "id": "54c83117-bd94-47d4-9502-6339d0a75148",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Baixar via Omie",
+      "transitions": [
+        {
+          "id": "rvtn4ho",
+          "target_id": "13e61fd5-7b6e-4c72-b5c2-916e053b5674",
+          "target_type": "scripts",
+          "task_type": "arquivo_pdf",
+          "type": "task"
+        },
+        {
+          "id": "amb3hxv",
+          "target_id": "28cbde3b-6db3-44d8-bb09-827fc887936b",
+          "target_type": "scripts",
+          "task_type": "xml",
+          "type": "task"
+        },
+        {
+          "id": "mojflzc",
+          "target_id": "5030b015-cc1c-46fd-ab74-8781b78cb670",
+          "target_type": "scripts",
+          "task_type": "erro",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -285,
+        330
+      ]
+    },
+    {
+      "file": "tasklet_classificar_pdf.py",
+      "id": "13e61fd5-7b6e-4c72-b5c2-916e053b5674",
+      "input": true,
+      "is_initial": false,
+      "output": false,
+      "title": "Classificar PDF",
+      "transitions": [
+        {
+          "id": "wv21zte",
+          "target_id": "ae3918de-6d0d-4bf1-a570-4f2593504f64",
+          "target_type": "scripts",
+          "task_type": "nfse",
+          "type": "task"
+        },
+        {
+          "id": "ym2y1xf",
+          "target_id": "5897562c-09e7-43ff-b57f-2ca96eee06d9",
+          "target_type": "scripts",
+          "task_type": "nfe",
+          "type": "task"
+        },
+        {
+          "id": "121t0xb",
+          "target_id": "6b88d193-6293-4de8-b51b-eebcc54e80b9",
+          "target_type": "scripts",
+          "task_type": "boleto",
+          "type": "task"
+        },
+        {
+          "id": "9xrlbug",
+          "target_id": "1b59ccdc-d2aa-41ff-87dc-81a9306aac66",
+          "target_type": "jobs",
+          "task_type": "documentos_nao_fiscais",
+          "type": "task"
+        },
+        {
+          "id": "al6r6ws",
+          "target_id": "033e564b-f4a7-4fdd-92bb-ce60d8e0cbe4",
+          "target_type": "scripts",
+          "task_type": "fatura_invoice",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -165,
+        870
+      ]
+    },
+    {
+      "file": "tasklet_baixar_via_brudam.py",
+      "id": "81b59cfe-5635-4b44-9de4-0d2c82048fbf",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Baixar via Brudam",
+      "transitions": [
+        {
+          "id": "govp20m",
+          "target_id": "13e61fd5-7b6e-4c72-b5c2-916e053b5674",
+          "target_type": "scripts",
+          "task_type": "arquivo_pdf",
+          "type": "task"
+        },
+        {
+          "id": "9zu7yoc",
+          "target_id": "5030b015-cc1c-46fd-ab74-8781b78cb670",
+          "target_type": "scripts",
+          "task_type": "erro",
+          "type": "task"
+        },
+        {
+          "id": "wv90e75",
+          "target_id": "28cbde3b-6db3-44d8-bb09-827fc887936b",
+          "target_type": "scripts",
+          "task_type": "xml",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -645,
+        315
+      ]
+    },
+    {
+      "file": "tasklet_baixar_via_jira.py",
+      "id": "013cc5de-06f5-4590-94fb-3d055206b157",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Baixar via Jira",
+      "transitions": [],
+      "workflow_position": [
+        -825,
+        120
+      ]
+    },
+    {
+      "file": "tasklet_notificar_via_slack.py",
+      "id": "b86ae57b-4516-4f65-9ba6-c741856d6afc",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Notificar via slack",
+      "transitions": [],
+      "workflow_position": [
+        -780,
+        30
+      ]
+    },
+    {
+      "file": "tasklet_leitura_de_nfe.py",
+      "id": "5897562c-09e7-43ff-b57f-2ca96eee06d9",
+      "input": false,
+      "is_initial": false,
+      "output": true,
+      "title": "Leitura de nfe",
+      "transitions": [],
+      "workflow_position": [
+        480,
+        1005
+      ]
+    },
+    {
+      "file": "tasklet_verificar_necessidade_de_nota_fiscal.py",
+      "id": "fe4118a9-3086-4a62-b276-36650a11b09c",
+      "input": false,
+      "is_initial": false,
+      "output": true,
+      "title": "Verificar Necessidade de Nota Fiscal",
+      "transitions": [
+        {
+          "id": "a7u2va5",
+          "target_id": "db715332-2c9b-4fab-a6b1-7246406e33cb",
+          "target_type": "jobs",
+          "task_type": "precisa_nota_para_add_boleto",
+          "type": "task"
+        },
+        {
+          "id": "kp0uqtk",
+          "target_id": "1b59ccdc-d2aa-41ff-87dc-81a9306aac66",
+          "target_type": "jobs",
+          "task_type": "precisa_nota_para_add_invoice",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -1275,
+        1290
+      ]
+    },
+    {
+      "file": "tasklet_notificacao_de_boletos_sem_nota.py",
+      "id": "21915993-6b64-4aa7-8606-940b9f18bef3",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Notifica\u00e7\u00e3o de boletos sem nota",
+      "transitions": [],
+      "workflow_position": [
+        -1050,
+        1575
+      ]
+    },
+    {
+      "file": "tasklet_leitura_de_xml.py",
+      "id": "0dd11514-99de-4055-b909-e6cfdbae80f1",
+      "input": false,
+      "is_initial": false,
+      "output": true,
+      "title": "Leitura de XML",
+      "transitions": [],
+      "workflow_position": [
+        705,
+        600
+      ]
+    },
+    {
+      "file": "tasklet_baixar_xml.py",
+      "id": "28cbde3b-6db3-44d8-bb09-827fc887936b",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Baixar XML",
+      "transitions": [
+        {
+          "id": "90h5er2",
+          "target_id": "0dd11514-99de-4055-b909-e6cfdbae80f1",
+          "target_type": "scripts",
+          "task_type": "arquivo_xml",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        420,
+        600
+      ]
+    },
+    {
+      "file": "tasklet_procurar_links_no_boleto.py",
+      "id": "d9d2c513-acd4-48fe-8679-c5ba0e75f49c",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Procurar Links no Boleto",
+      "transitions": [
+        {
+          "id": "dt2vgc1",
+          "target_id": "fe4118a9-3086-4a62-b276-36650a11b09c",
+          "target_type": "scripts",
+          "task_type": "boleto",
+          "type": "task"
+        },
+        {
+          "id": "txo2ou5",
+          "target_id": "308e3cac-0ef2-4970-8bc2-5cdf918ba1ca",
+          "target_type": "scripts",
+          "task_type": "link",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -1275,
+        330
+      ]
+    },
+    {
+      "file": "tasklet_leitura_de_boleto.py",
+      "id": "6b88d193-6293-4de8-b51b-eebcc54e80b9",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Leitura de boleto",
+      "transitions": [
+        {
+          "id": "25w4ggq",
+          "target_id": "d9d2c513-acd4-48fe-8679-c5ba0e75f49c",
+          "target_type": "scripts",
+          "task_type": "boleto_processado",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -915,
+        855
+      ]
+    },
+    {
+      "file": "tasklet_notificar_nota_nao_encontrada.py",
+      "id": "5030b015-cc1c-46fd-ab74-8781b78cb670",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Notificar Nota n\u00e3o encontrada",
+      "transitions": [],
+      "workflow_position": [
+        -915,
+        675
+      ]
+    },
+    {
+      "file": "tasklet_adicionar_anexos_na_po_existente.py",
+      "id": "721f57ef-17cc-422d-8fa8-d46b5f415296",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Adicionar anexos na PO existente",
+      "transitions": [],
+      "workflow_position": [
+        -1515,
+        1575
+      ]
+    },
+    {
+      "file": "tasklet_envio_de_fatura_para_o_netsuite.py",
+      "id": "1176e74d-7d94-4458-8792-b79a90c0b484",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Envio de Fatura para o Netsuite",
+      "transitions": [],
+      "workflow_position": [
+        -300,
+        1365
+      ]
+    },
+    {
+      "file": "tasklet_notificacao_de_invoice_nao_encontrada.py",
+      "id": "1affac78-0532-4c45-8b84-9581d34a4058",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Notifica\u00e7\u00e3o de Invoice n\u00e3o encontrada",
+      "transitions": [],
+      "workflow_position": [
+        0,
+        1365
+      ]
+    },
+    {
+      "file": "tasklet_leitura_de_fatura.py",
+      "id": "033e564b-f4a7-4fdd-92bb-ce60d8e0cbe4",
+      "input": false,
+      "is_initial": false,
+      "output": false,
+      "title": "Leitura de Fatura",
+      "transitions": [
+        {
+          "id": "89gulrx",
+          "target_id": "fe4118a9-3086-4a62-b276-36650a11b09c",
+          "target_type": "scripts",
+          "task_type": "fatura_invoice",
+          "type": "task"
+        }
+      ],
+      "workflow_position": [
+        -915,
+        1005
+      ]
+    }
+  ],
+  "version": "17.0",
+  "workspace": {
+    "brand_name": "Abstra Project",
+    "favicon_url": "./logo.png",
+    "font_color": null,
+    "font_family": null,
+    "language": "en",
+    "logo_url": "./logo.png",
+    "main_color": "#7663fa",
+    "name": "Workspace",
+    "theme": null
+  }
+}

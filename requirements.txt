@@ -1,0 +1,15 @@
+slack-sdk
+requests
+requests-oauthlib
+selenium==4.24.0
+selenium-wire
+blinker==1.6.3
+mitmproxy
+pillow==11.2.1
+beautifulsoup4==4.12.2
+PyPDF2==3.0.1
+validate-docbr
+pandas==2.2.3
+pikepdf==9.2.0
+python-dotenv
+openpyxl

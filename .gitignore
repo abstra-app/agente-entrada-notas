@@ -1,0 +1,10 @@
+.abstra
+
+files/
+__pycache__
+.venv
+.env
+teste*
+verificar_netsuite.py
+preencher_netsuite.py
+buscar_purchase_orders_netsuite.py

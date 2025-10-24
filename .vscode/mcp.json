@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"abstra-mcp-server": {
+			"url": "http://localhost:3000/_editor/api/mcp",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}
